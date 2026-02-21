@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Best School in Ahmedabad - Apple Global School</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Raleway:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'ags-red':   '#c8202d',
+            'ags-navy':  '#1a3c6e',
+            'ags-orange':'#e8622a',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --red:    #c8202d;
+      --navy:   #1a3c6e;
+      --orange: #e8622a;
+    }
+
+    html { scroll-behavior: smooth; }
+    * { box-sizing: border-box; }
+    body { font-family: 'Poppins', sans-serif; overflow-x: hidden; }
+
+    /* ── NAVBAR DROPDOWNS ─────────────────── */
+    .nav-drop {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      min-width: 200px;
+      background: #fff;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+      border-top: 2px solid var(--orange);
+      border-radius: 0 0 6px 6px;
+      z-index: 9999;
+    }
+    .nav-item:hover .nav-drop { display: block; }
+    .drop-link { color: #374151; font-size: 12.5px; display: block; }
+    .drop-link:hover { background: var(--orange); color: #fff; }
+
+    /* ── MOBILE MENU — use max-height only, no hidden class ── */
+    #mob-menu {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+    }
+    #mob-menu.open {
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+
+    /* ── SLIDER ────────────────────────────── */
+    .mv-wrapper {
+      width: 100%;
+      overflow: hidden;
+    }
+    .mv-stage {
+      display: flex;
+      transition: transform 0.9s cubic-bezier(0.77, 0, 0.175, 1);
+      will-change: transform;
+    }
+    .mv-slide {
+      min-width: 100%;
+      flex-shrink: 0;
+    }
+
+    /* ── CURRICULUM CARDS ─────────────────── */
+    .curriculum-card {
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+    @media (min-width: 640px) {
+      .curriculum-card:hover {
+        transform: scale(0.94);
+        z-index: 10;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      }
+    }
+
+    /* ── MASONRY GRID ─────────────────────── */
+    .masonry-grid {
+      column-count: 3;
+      column-gap: 16px;
+    }
+    @media (max-width: 992px) { .masonry-grid { column-count: 2; } }
+    @media (max-width: 640px) { .masonry-grid { column-count: 1; } }
+
+    .masonry-item {
+      position: relative;
+      margin-bottom: 16px;
+      overflow: hidden;
+      border-radius: 18px;
+      break-inside: avoid;
+      cursor: pointer;
+    }
+    .masonry-item img {
+      width: 100%;
+      display: block;
+      border-radius: 18px;
+      transition: transform 0.6s ease;
+    }
+    .masonry-item:hover img { transform: scale(1.08); }
+    .masonry-item::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.35);
+      transition: background 0.4s ease;
+      border-radius: 18px;
+    }
+    .masonry-item:hover::after { background: rgba(0,0,0,0.15); }
+    .masonry-item span {
+      position: absolute;
+      bottom: 16px;
+      left: 18px;
+      color: white;
+      font-weight: 600;
+      font-size: 14px;
+      z-index: 2;
+    }
+    .masonry-item.large img  { height: 280px; object-fit: cover; }
+    .masonry-item.medium img { height: 220px; object-fit: cover; }
+    .masonry-item.small img  { height: 180px; object-fit: cover; }
+    .masonry-item.tall img   { height: 340px; object-fit: cover; }
+
+    /* ── SCROLL REVEAL ────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(60px);
+      transition: all 0.9s cubic-bezier(.17,.67,.36,1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── AWARD CARDS ──────────────────────── */
+    .award-card {
+      width: 140px;
+      height: 120px;
+      background: white;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+      flex-shrink: 0;
+      transition: transform 0.3s ease;
+    }
+    .award-card img { height: 90px; object-fit: contain; }
+    .award-card:hover { transform: translateY(-6px); }
+
+    /* ── STAT NUMBERS ─────────────────────── */
+    .stat-num { line-height: 1; }
+
+    /* ── SCROLL-TO-TOP ────────────────────── */
+    #scroll-top.show {
+      opacity: 1 !important;
+      pointer-events: all !important;
+    }
+
+    /* ── INFINITE EVENTS SLIDER ───────────── */
+    #eventsOuter {
+      width: 100vw;
+      overflow: hidden;
+      padding: 10px 0 0;
+      position: relative;
+    }
+    .events-track {
+      display: flex;
+      gap: 14px;
+      align-items: flex-end;
+      will-change: transform;
+    }
+
+    /* INACTIVE card */
+    .event-card {
+      flex: 0 0 320px;
+      text-align: center;
+      position: relative;
+      transition: flex-basis 0.5s cubic-bezier(.25,.46,.45,.94);
+    }
+    .event-card img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 18px;
+      display: block;
+      border: 4px solid transparent;
+      transition: height 0.5s cubic-bezier(.25,.46,.45,.94),
+                  border-color 0.4s ease,
+                  box-shadow 0.4s ease;
+    }
+
+    /* ACTIVE center card */
+    .event-card.active {
+      flex: 0 0 510px;
+      z-index: 20;
+    }
+    .event-card.active img {
+      height: 390px;
+      border-color: #e8622a;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.28);
+      border-radius: 22px;
+    }
+
+    /* Side card titles — VISIBLE below each card */
+    .event-card h4 {
+      display: block;
+      margin-top: 12px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #374151;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      padding: 0 6px;
+      opacity: 0.7;
+      transition: opacity 0.3s, font-weight 0.3s, color 0.3s;
+    }
+    .event-card.active h4 {
+      display: none; /* active card title shown via #activeEventTitle below */
+    }
+
+    /* Big centered title below slider for active card */
+    #activeEventTitle {
+      font-size: 17px;
+      font-weight: 700;
+      color: #1e3a5f;
+      letter-spacing: 0.01em;
+      transition: opacity 0.25s ease;
+    }
+
+    @media (max-width: 768px) {
+      .event-card        { flex: 0 0 200px; }
+      .event-card img    { height: 200px; }
+      .event-card.active { flex: 0 0 300px; }
+      .event-card.active img { height: 270px; }
+    }
+
+    /* ── RESPONSIVE ───────────────────────── */
+    @media (max-width: 640px) {
+      .stat-num { font-size: 2rem !important; }
+      .stat-box { padding: 12px 16px; }
+      .event-card { flex: 0 0 280px; }
+    }
+    @media (max-width: 768px) {
+      .mv-slide .md\:w-72 { width: 100%; }
+    }
+
+    /* Active award image fade */
+    #activeAward {
+      transition: opacity 0.3s ease;
+    }
+
+    .text-ags-navy { color: #1e3a5f; }
+  </style>
+</head>
+<body class="font-[Poppins] overflow-x-hidden bg-white text-gray-800">
+
+<!-- ═══════════════════════════════════════════
+     NAVBAR
+═══════════════════════════════════════════ -->
+<header id="navbar" class="bg-white shadow-sm sticky top-0 z-50 transition-all duration-300">
+  <div class="max-w-[1400px] mx-auto px-5 flex items-center justify-between h-[70px]">
+
+    <!-- Logo -->
+    <a href="#" class="flex-shrink-0">
+      <img src="https://resources.edunexttechnologies.com/web-data/appleglobal/image/apple-global-school-logo.svg"
+           alt="Apple Global School" class="h-[52px] w-auto"/>
+    </a>
+
+    <!-- Desktop Nav -->
+    <nav class="hidden lg:flex items-center gap-1 text-[13.5px] font-semibold text-ags-navy">
+
+      <a href="#" class="px-2 py-2 hover:text-ags-red transition-colors">
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/></svg>
+      </a>
+
+      <!-- About Us -->
+      <div class="nav-item relative group">
+        <button class="nav-btn px-3 py-2 flex items-center gap-1 hover:text-ags-red transition-colors">
+          About Us
+          <svg class="w-3 h-3 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+        </button>
+        <div class="nav-drop">
+          <a href="#" class="drop-link px-4 py-2.5 text-[12.5px] hover:bg-ags-red hover:text-white transition-colors border-b border-gray-50">Our Story</a>
+          <a href="#" class="drop-link px-4 py-2.5 text-[12.5px] hover:bg-ags-red hover:text-white transition-colors border-b border-gray-50">Our Mission</a>
+          <a href="#" class="drop-link px-4 py-2.5 text-[12.5px] hover:bg-ags-red hover:text-white transition-colors border-b border-gray-50">Our Vision</a>
+          <a href="#" class="drop-link px-4 py-2.5 text-[12.5px] hover:bg-ags-red hover:text-white transition-colors border-b border-gray-50">Our Trustees</a>
+          <a href="#" class="drop-link px-4 py-2.5 text-[12.5px] hover:bg-ags-red hover:text-white transition-colors border-b border-gray-50">Senior Leadership Team</a>
+          <a href="#" class="drop-link px-4 py-2.5 text-[12.5px] hover:bg-ags-red hover:text-white transition-colors border-b border-gray-50">Our Team</a>
+          <a href="#" class="drop-link px-4 py-2.5 text-[12.5px] hover:bg-ags-red hover:text-white transition-colors border-b border-gray-50">CBSE Disclosure</a>
+          <a href="#" class="drop-link px-4 py-2.5 text-[12.5px] hover:bg-ags-red hover:text-white transition-colors">Green School</a>
+        </div>
+      </div>
+
+      <!-- Academics -->
+      <div class="nav-item relative group">
+        <button class="nav-btn px-3 py-2 flex items-center gap-1 hover:text-ags-red transition-colors">
+          Academics
+          <svg class="w-3 h-3 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+        </button>
+        <div class="nav-drop">
+          <a href="#" class="drop-link px-4 py-2.5 text-[12.5px] hover:bg-ags-red hover:text-white transition-colors border-b border-gray-50">Curriculum at AGS</a>
+          <a href="#" class="drop-link px-4 py-2.5 text-[12.5px] hover:bg-ags-red hover:text-white transition-colors border-b border-gray-50">Pre-Primary</a>
+          <a href="#" class="drop-link px-4 py-2.5 text-[12.5px] hover:bg-ags-red hover:text-white transition-colors border-b border-gray-50">Grades 1 to 5</a>
+          <a href="#" class="drop-link px-4 py-2.5 text-[12.5px] hover:bg-ags-red hover:text-white transition-colors border-b border-gray-50">Grades 6 to 10 CBSE</a>
+          <a href="#" class="drop-link px-4 py-2.5 text-[12.5px] hover:bg-ags-red hover:text-white transition-colors border-b border-gray-50">Grades 11 to 12 CBSE</a>
+          <a href="#" class="drop-link px-4 py-2.5 text-[12.5px] hover:bg-ags-red hover:text-white transition-colors">Grades 6–10 Cambridge</a>
+        </div>
+      </div>
+
+      <!-- Beyond Academics -->
+      <div class="nav-item relative group">
+        <button class="nav-btn px-3 py-2 flex items-center gap-1 hover:text-ags-red transition-colors">
+          Beyond Academics
+          <svg class="w-3 h-3 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+        </button>
+        <div class="nav-drop">
+          <a href="#" class="drop-link px-4 py-2.5 text-[12.5px] hover:bg-ags-red hover:text-white transition-colors border-b border-gray-50">Student Corner</a>
+          <a href="#" class="drop-link px-4 py-2.5 text-[12.5px] hover:bg-ags-red hover:text-white transition-colors border-b border-gray-50">Co-Curricular</a>
+          <a href="#" class="drop-link px-4 py-2.5 text-[12.5px] hover:bg-ags-red hover:text-white transition-colors border-b border-gray-50">Extra Curricular</a>
+          <a href="#" class="drop-link px-4 py-2.5 text-[12.5px] hover:bg-ags-red hover:text-white transition-colors">Sports</a>
+        </div>
+      </div>
+
+      <!-- Admissions -->
+      <div class="nav-item relative group">
+        <button class="nav-btn px-3 py-2 flex items-center gap-1 hover:text-ags-red transition-colors">
+          Admissions
+          <svg class="w-3 h-3 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+        </button>
+        <div class="nav-drop">
+          <a href="#" class="drop-link px-4 py-2.5 text-[12.5px] hover:bg-ags-red hover:text-white transition-colors border-b border-gray-50">Brochure</a>
+          <a href="#" class="drop-link px-4 py-2.5 text-[12.5px] hover:bg-ags-red hover:text-white transition-colors border-b border-gray-50">Admission Process</a>
+          <a href="#" class="drop-link px-4 py-2.5 text-[12.5px] hover:bg-ags-red hover:text-white transition-colors border-b border-gray-50">Enquire Now</a>
+          <a href="#" class="drop-link px-4 py-2.5 text-[12.5px] hover:bg-ags-red hover:text-white transition-colors">Admission FAQs</a>
+        </div>
+      </div>
+
+      <!-- Facilities -->
+      <div class="nav-item relative group">
+        <button class="nav-btn px-3 py-2 flex items-center gap-1 hover:text-ags-red transition-colors">
+          Facilities
+          <svg class="w-3 h-3 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+        </button>
+        <div class="nav-drop" style="min-width:220px">
+          <a href="#" class="drop-link px-4 py-2.5 text-[12.5px] hover:bg-ags-red hover:text-white transition-colors border-b border-gray-50">Canteen</a>
+          <a href="#" class="drop-link px-4 py-2.5 text-[12.5px] hover:bg-ags-red hover:text-white transition-colors border-b border-gray-50">Transport</a>
+          <a href="#" class="drop-link px-4 py-2.5 text-[12.5px] hover:bg-ags-red hover:text-white transition-colors border-b border-gray-50">Safety &amp; Security</a>
+          <a href="#" class="drop-link px-4 py-2.5 text-[12.5px] hover:bg-ags-red hover:text-white transition-colors border-b border-gray-50">Medical Care</a>
+          <a href="#" class="drop-link px-4 py-2.5 text-[12.5px] hover:bg-ags-red hover:text-white transition-colors border-b border-gray-50">Labs</a>
+          <a href="#" class="drop-link px-4 py-2.5 text-[12.5px] hover:bg-ags-red hover:text-white transition-colors border-b border-gray-50">Infrastructure</a>
+          <a href="#" class="drop-link px-4 py-2.5 text-[12.5px] hover:bg-ags-red hover:text-white transition-colors border-b border-gray-50">School ERP</a>
+          <a href="#" class="drop-link px-4 py-2.5 text-[12.5px] hover:bg-ags-red hover:text-white transition-colors">Wellbeing</a>
+        </div>
+      </div>
+
+      <!-- Happenings -->
+      <div class="nav-item relative group">
+        <button class="nav-btn px-3 py-2 flex items-center gap-1 hover:text-ags-red transition-colors">
+          Happenings
+          <svg class="w-3 h-3 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+        </button>
+        <div class="nav-drop">
+          <a href="#" class="drop-link px-4 py-2.5 text-[12.5px] hover:bg-ags-red hover:text-white transition-colors">Podcast</a>
+        </div>
+      </div>
+
+      <a href="#" class="px-3 py-2 hover:text-ags-red transition-colors">Contact Us</a>
+
+      <a href="https://appleglobal.edunexttechnologies.com/mvc/std/DynamicEnquiryForm" target="_blank"
+         class="ml-3 bg-ags-orange text-white px-5 py-2 rounded font-semibold text-[13px] hover:bg-orange-600 transition-colors shadow">
+        Enquire Now
+      </a>
+    </nav>
+
+    <!-- Mobile hamburger -->
+    <button id="mob-toggle" class="lg:hidden flex flex-col gap-1.5 p-2" aria-label="Toggle menu">
+      <span class="block w-6 h-0.5 bg-ags-navy transition-all duration-300"></span>
+      <span class="block w-6 h-0.5 bg-ags-navy transition-all duration-300"></span>
+      <span class="block w-6 h-0.5 bg-ags-navy transition-all duration-300"></span>
+    </button>
+  </div>
+
+  <!-- Mobile menu — controlled purely by max-height (no hidden class toggling) -->
+  <div id="mob-menu" class="lg:hidden bg-white border-t border-gray-100">
+    <div class="px-5 py-4 space-y-1">
+      <div class="mob-acc-item border-b border-gray-100">
+        <button class="mob-acc-toggle w-full flex justify-between items-center py-3 text-sm font-semibold text-ags-navy">About Us <span class="acc-plus text-lg leading-none">+</span></button>
+        <div class="mob-acc-body hidden pl-4 pb-3 space-y-2">
+          <a href="#" class="block text-sm text-gray-600 py-1 hover:text-ags-red">Our Story</a>
+          <a href="#" class="block text-sm text-gray-600 py-1 hover:text-ags-red">Our Mission</a>
+          <a href="#" class="block text-sm text-gray-600 py-1 hover:text-ags-red">Our Vision</a>
+          <a href="#" class="block text-sm text-gray-600 py-1 hover:text-ags-red">CBSE Disclosure</a>
+          <a href="#" class="block text-sm text-gray-600 py-1 hover:text-ags-red">Green School</a>
+        </div>
+      </div>
+      <div class="mob-acc-item border-b border-gray-100">
+        <button class="mob-acc-toggle w-full flex justify-between items-center py-3 text-sm font-semibold text-ags-navy">Academics <span class="acc-plus text-lg leading-none">+</span></button>
+        <div class="mob-acc-body hidden pl-4 pb-3 space-y-2">
+          <a href="#" class="block text-sm text-gray-600 py-1 hover:text-ags-red">Pre-Primary</a>
+          <a href="#" class="block text-sm text-gray-600 py-1 hover:text-ags-red">Grades 1 to 5</a>
+          <a href="#" class="block text-sm text-gray-600 py-1 hover:text-ags-red">Grades 6–10 CBSE</a>
+          <a href="#" class="block text-sm text-gray-600 py-1 hover:text-ags-red">Grades 11–12 CBSE</a>
+        </div>
+      </div>
+      <div class="mob-acc-item border-b border-gray-100">
+        <button class="mob-acc-toggle w-full flex justify-between items-center py-3 text-sm font-semibold text-ags-navy">Beyond Academics <span class="acc-plus text-lg leading-none">+</span></button>
+        <div class="mob-acc-body hidden pl-4 pb-3 space-y-2">
+          <a href="#" class="block text-sm text-gray-600 py-1 hover:text-ags-red">Student Corner</a>
+          <a href="#" class="block text-sm text-gray-600 py-1 hover:text-ags-red">Sports</a>
+        </div>
+      </div>
+      <div class="mob-acc-item border-b border-gray-100">
+        <button class="mob-acc-toggle w-full flex justify-between items-center py-3 text-sm font-semibold text-ags-navy">Admissions <span class="acc-plus text-lg leading-none">+</span></button>
+        <div class="mob-acc-body hidden pl-4 pb-3 space-y-2">
+          <a href="#" class="block text-sm text-gray-600 py-1 hover:text-ags-red">Admission Process</a>
+          <a href="#" class="block text-sm text-gray-600 py-1 hover:text-ags-red">Enquire Now</a>
+          <a href="#" class="block text-sm text-gray-600 py-1 hover:text-ags-red">Admission FAQs</a>
+        </div>
+      </div>
+      <div class="mob-acc-item border-b border-gray-100">
+        <button class="mob-acc-toggle w-full flex justify-between items-center py-3 text-sm font-semibold text-ags-navy">Facilities <span class="acc-plus text-lg leading-none">+</span></button>
+        <div class="mob-acc-body hidden pl-4 pb-3 space-y-2">
+          <a href="#" class="block text-sm text-gray-600 py-1 hover:text-ags-red">Labs</a>
+          <a href="#" class="block text-sm text-gray-600 py-1 hover:text-ags-red">Transport</a>
+          <a href="#" class="block text-sm text-gray-600 py-1 hover:text-ags-red">Infrastructure</a>
+        </div>
+      </div>
+      <a href="#" class="block py-3 text-sm font-semibold text-ags-navy border-b border-gray-100">Happenings</a>
+      <a href="#" class="block py-3 text-sm font-semibold text-ags-navy">Contact Us</a>
+      <a href="https://appleglobal.edunexttechnologies.com/mvc/std/DynamicEnquiryForm" target="_blank"
+         class="mt-3 block text-center bg-ags-orange text-white py-3 rounded font-semibold text-sm">Enquire Now</a>
+    </div>
+  </div>
+</header>
+
+<!-- Right-side Enquire Now vertical tab -->
+<div class="fixed right-0 top-1/2 -translate-y-1/2 z-40">
+  <a href="https://appleglobal.edunexttechnologies.com/mvc/std/DynamicEnquiryForm" target="_blank"
+     class="block bg-ags-navy text-white text-xs font-bold tracking-wider py-4 px-2.5 rounded-l-md"
+     style="writing-mode:vertical-rl; text-orientation:mixed; transform:rotate(180deg); letter-spacing:0.12em;">
+    Enquire Now
+  </a>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     HERO — Full-screen video
+═══════════════════════════════════════════ -->
+<section class="relative w-full overflow-hidden" style="height: calc(100vh - 70px); min-height: 500px; max-height: 800px;">
+  <video class="w-full h-full object-cover" autoplay muted loop playsinline
+         poster="https://edunext-main-storage-cf.edunexttechnologies.com/appleglobal/school___static/1765857619963_DJI_0360.jpg">
+    <source src="https://resources.edunexttechnologies.com/web-data/appleglobal/video/main_banner_ags_new_002.mp4" type="video/mp4"/>
+  </video>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     ABOUT US
+═══════════════════════════════════════════ -->
+<section class="py-16 md:py-20 bg-white" id="about">
+  <div class="max-w-6xl mx-auto px-6 md:px-10">
+    <div class="grid md:grid-cols-2 gap-10 items-center">
+      <div class="reveal">
+        <p class="text-ags-orange font-bold text-base mb-1">About Us</p>
+        <h2 class="text-ags-navy font-bold text-2xl md:text-3xl mb-5">Apple Global School</h2>
+        <p class="text-gray-600 text-[14.5px] leading-relaxed mb-8">
+          Founded in 1999, Apple Global School has grown from a much-loved preschool into a leading K–12 institution with over 1,400 students. With a global outlook anchored in strong cultural roots, AGS celebrates every learner as unique—respecting their individuality, nurturing their potential, and preparing them to thrive in a dynamic world. Our school culture is built on innovation, care, and resilience, empowering students to grow into confident and compassionate global citizens.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="#" class="border border-gray-400 text-ags-navy text-sm font-semibold px-6 py-2.5 rounded hover:border-ags-navy transition-colors flex items-center gap-2">
+            Know More <span>→</span>
+          </a>
+          <a href="#" class="bg-ags-navy text-white text-sm font-semibold px-6 py-2.5 rounded hover:bg-blue-900 transition-colors flex items-center gap-2">
+            Virtual Tour <span>→</span>
+          </a>
+        </div>
+      </div>
+      <div class="reveal">
+        <img src="https://resources.edunexttechnologies.com/web-data/appleglobal/image/about-school.png"
+             alt="Apple Global School Building" class="w-full rounded-xl shadow-lg object-cover"/>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     MISSION & VISION — Slider
+═══════════════════════════════════════════ -->
+<section class="bg-white pb-16 md:pb-20">
+  <div class="max-w-6xl mx-auto px-6 md:px-10">
+    <div class="mv-wrapper">
+      <div class="mv-stage" id="mvStage">
+
+        <!-- Slide 1: Mission -->
+        <div class="mv-slide">
+          <div class="flex flex-col md:flex-row bg-white rounded-xl shadow-sm overflow-hidden">
+            <div class="bg-[#e8f5e9] p-8 md:w-72 flex-shrink-0 flex flex-col justify-between">
+              <div>
+                <p class="text-gray-500 text-sm mb-1">Our</p>
+                <h3 class="text-ags-navy font-bold text-2xl">Mission</h3>
+              </div>
+              <img src="https://resources.edunexttechnologies.com/web-data/appleglobal/image/mission-icon.svg"
+                   alt="Mission Icon" class="w-20 h-20 opacity-60 self-end"/>
+            </div>
+            <div class="p-8 flex-1">
+              <h4 class="text-ags-navy font-bold text-lg mb-3">Empowering Learners to Shape Their Future</h4>
+              <p class="text-gray-600 text-[14px] leading-relaxed">
+                At Apple Global School, our mission is to empower learners with transformative experiences that nurture <br> next-generation skills in a caring and collaborative environment. We are committed to upholding  the <br> highest  educational and ethical standards while ensuring that every  child learns in an atmosphere <br> of respect, partnership, and purpose.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide 2: Vision -->
+        <div class="mv-slide">
+          <div class="flex flex-col md:flex-row bg-white rounded-xl shadow-sm overflow-hidden">
+            <div class="bg-[#fffde7] p-8 md:w-72 flex-shrink-0 flex flex-col justify-between">
+              <div>
+                <p class="text-gray-500 text-sm mb-1">Our</p>
+                <h3 class="text-ags-navy font-bold text-2xl">Vision</h3>
+              </div>
+              <img src="https://resources.edunexttechnologies.com/web-data/appleglobal/image/vision-icon.svg"
+                   alt="Vision Icon" class="w-20 h-20 opacity-60 self-end"/>
+            </div>
+            <div class="p-8 flex-1">
+              <h4 class="text-ags-navy font-bold text-lg mb-3">Shaping Future-Ready Global Citizens</h4>
+              <p class="text-gray-600 text-[14px] leading-relaxed">
+                Apple Global School envisions a dynamic, inclusive, and inspirational learning community where  <br>self-directed learners acquire the knowledge, skills, and values essential for global citizenship <br> in an interconnected and ever-evolving world.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     ACADEMICS — full-bleed 4-col cards
+═══════════════════════════════════════════ -->
+<section class="bg-white pb-2" id="academics">
+
+  <!-- Header -->
+  <div class="relative max-w-6xl mx-auto px-6 md:px-10 mb-12 reveal">
+    <div class="text-center">
+      <p class="text-ags-orange font-bold text-4xl md:text-5xl">Academics</p>
+      <h2 class="text-ags-navy font-medium text-lg mt-2">Curriculum at Apple Global School</h2>
+    </div>
+    <div class="absolute right-6 top-1/2 -translate-y-1/2 flex gap-4">
+      <div class="bg-white border border-gray-200 rounded-xl p-4 shadow-md w-[90px] h-[90px] flex items-center justify-center hover:shadow-xl transition duration-300">
+        <img src="https://resources.edunexttechnologies.com/web-data/appleglobal/image/cbse-icon.svg" alt="CBSE" class="h-12 w-auto"/>
+      </div>
+      <div class="bg-white border border-gray-200 rounded-xl p-4 mt-4 shadow-md w-[60px] h-[60px] flex items-center justify-center hover:shadow-xl transition duration-300">
+        <img src="https://resources.edunexttechnologies.com/web-data/appleglobal/image/cambridge-icon.svg" alt="Cambridge" class="h-8 w-auto"/>
+      </div>
+    </div>
+  </div>
+
+  <!-- Expanding Cards -->
+  <div class="flex flex-col sm:flex-row w-full h-[440px] overflow-hidden">
+
+    <div class="curriculum-card relative flex-1 overflow-hidden cursor-pointer group transition-all duration-500 ease-in-out">
+      <img src="https://edunext-main-storage-cf.edunexttechnologies.com/appleglobal/school___static/1765440890718_Preprimary_Thumbnail.png"
+           alt="Pre-Primary" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"/>
+      <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"></div>
+      <div class="absolute bottom-0 left-0 right-0 p-5 text-white">
+        <h4 class="font-bold text-lg">Pre-Primary</h4>
+        <p class="text-white/80 text-sm">Nursery – Senior KG</p>
+      </div>
+      <div class="absolute bottom-4 right-4 w-9 h-9 bg-ags-orange rounded-full flex items-center justify-center text-white">→</div>
+    </div>
+
+    <div class="curriculum-card relative flex-1 overflow-hidden cursor-pointer group">
+      <img src="https://edunext-main-storage-cf.edunexttechnologies.com/appleglobal/school___static/1765440928043_Primary_Thumbnail.png"
+           alt="Primary" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"/>
+      <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"></div>
+      <div class="absolute bottom-0 left-0 right-0 p-5 text-white">
+        <h4 class="font-bold text-lg">Primary</h4>
+        <p class="text-white/80 text-sm">Grade I – V</p>
+      </div>
+      <div class="absolute bottom-4 right-4 w-9 h-9 bg-ags-orange rounded-full flex items-center justify-center text-white">→</div>
+    </div>
+
+    <div class="curriculum-card relative flex-1 overflow-hidden cursor-pointer group">
+      <img src="https://edunext-main-storage-cf.edunexttechnologies.com/appleglobal/school___static/1765440959236_Middle_CBSE_section_image.png"
+           alt="Middle" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"/>
+      <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"></div>
+      <div class="absolute bottom-0 left-0 right-0 p-5 text-white">
+        <h4 class="font-bold text-lg">Middle</h4>
+        <p class="text-white/80 text-sm">Grade VI – X</p>
+      </div>
+      <div class="absolute bottom-4 right-4 w-9 h-9 bg-ags-orange rounded-full flex items-center justify-center text-white">→</div>
+    </div>
+
+    <div class="curriculum-card relative flex-1 overflow-hidden cursor-pointer group">
+      <img src="https://edunext-main-storage-cf.edunexttechnologies.com/appleglobal/school___static/1765440972438_Secondary_section_image.png"
+           alt="Secondary" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"/>
+      <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"></div>
+      <div class="absolute bottom-0 left-0 right-0 p-5 text-white">
+        <h4 class="font-bold text-lg">Secondary</h4>
+        <p class="text-white/80 text-sm">Grade XI – XII</p>
+      </div>
+      <div class="absolute bottom-4 right-4 w-9 h-9 bg-ags-orange rounded-full flex items-center justify-center text-white">→</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     AWARDS & ACHIEVEMENTS
+═══════════════════════════════════════════ -->
+<section class="py-14 bg-[#f5f6f8]">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="flex items-center gap-6">
+
+      <!-- BLUE CARD -->
+      <div id="blueCard"
+           class="bg-[#1f3b6d] text-white rounded-2xl p-8 w-[400px] flex-shrink-0 h-[200px] flex justify-between items-center shadow-lg">
+        <div>
+          <p class="text-[#ff7a2f] font-semibold text-sm mb-2">Awards &amp; Achievements</p>
+          <h3 class="text-xl font-bold leading-snug">Proudly Awarded,<br/>Deeply Rooted</h3>
+        </div>
+        <div class="flex items-center justify-center w-[120px] h-[120px]">
+          <img id="activeAward"
+               src="https://resources.edunexttechnologies.com/web-data/appleglobal/image/award1.png"
+               alt="Award"
+               class="h-20 object-contain" style="opacity:1;transition:opacity 0.3s ease;"/>
+        </div>
+      </div>
+
+      <!-- AWARD SLIDER -->
+      <div class="flex-1 overflow-hidden">
+        <div id="awardTrack" class="flex gap-6">
+          <div class="award-card"><img src="https://resources.edunexttechnologies.com/web-data/appleglobal/image/award4.png" alt="Award 4"/></div>
+          <div class="award-card"><img src="https://resources.edunexttechnologies.com/web-data/appleglobal/image/award3.png" alt="Award 3"/></div>
+          <div class="award-card"><img src="https://resources.edunexttechnologies.com/web-data/appleglobal/image/award1.png" alt="Award 1"/></div>
+          <div class="award-card"><img src="https://resources.edunexttechnologies.com/web-data/appleglobal/image/award2.png" alt="Award 2"/></div>
+          <!-- Duplicates for infinite loop -->
+          <div class="award-card"><img src="https://resources.edunexttechnologies.com/web-data/appleglobal/image/award4.png" alt="Award 4"/></div>
+          <div class="award-card"><img src="https://resources.edunexttechnologies.com/web-data/appleglobal/image/award3.png" alt="Award 3"/></div>
+          <div class="award-card"><img src="https://resources.edunexttechnologies.com/web-data/appleglobal/image/award1.png" alt="Award 1"/></div>
+          <div class="award-card"><img src="https://resources.edunexttechnologies.com/web-data/appleglobal/image/award2.png" alt="Award 2"/></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     WORLD-CLASS FACILITIES
+═══════════════════════════════════════════ -->
+<section class="bg-[#1f3b6d] py-16" id="facilities">
+  <div class="max-w-6xl mx-auto px-6">
+    <div class="mb-12 reveal">
+      <p class="text-[#ff7a2f] font-semibold text-lg mb-1">World-class Facilities</p>
+      <h2 class="text-white text-2xl font-bold mb-3">Innovative Spaces</h2>
+    </div>
+    <!--
+      Target layout (3-col masonry, items flow top→bottom per column):
+      Col 1: Computer Lab (large), Reception (small)
+      Col 2: Music Lab (medium), Hall (large)
+      Col 3: Library (tall), Biology Lab (medium), Classroom (small)
+    -->
+    <div class="masonry-grid">
+      <!-- Col 1 -->
+      <div class="masonry-item large reveal">
+        <img src="https://edunext-main-storage-cf.edunexttechnologies.com/appleglobal/school___static/1763629321703_computerlab.png" alt="Computer Lab"/>
+        <span>Computer Lab</span>
+      </div>
+      <!-- Col 2 -->
+      <div class="masonry-item medium reveal">
+        <img src="https://edunext-main-storage-cf.edunexttechnologies.com/appleglobal/school___static/1763629403246_musiclab.png" alt="Music Lab"/>
+        <span>Music Lab</span>
+      </div>
+      <!-- Col 3 -->
+      <div class="masonry-item tall reveal">
+        <img src="https://edunext-main-storage-cf.edunexttechnologies.com/appleglobal/school___static/1763629504689_library.png" alt="Library"/>
+        <span>Library</span>
+      </div>
+      <!-- Col 1 continues -->
+      <div class="masonry-item medium reveal">
+        <img src="https://edunext-main-storage-cf.edunexttechnologies.com/appleglobal/school___static/1763629677086_reception.png" alt="Reception"/>
+        <span>Reception</span>
+      </div>
+      <!-- Col 2 continues -->
+      <div class="masonry-item large reveal">
+        <img src="https://edunext-main-storage-cf.edunexttechnologies.com/appleglobal/school___static/1763629592729_hall.png" alt="Hall"/>
+        <span>Hall</span>
+      </div>
+      <!-- Col 3 continues -->
+      <div class="masonry-item medium reveal">
+        <img src="https://edunext-main-storage-cf.edunexttechnologies.com/appleglobal/school___static/1763629970166_biologylab.png" alt="Biology Lab"/>
+        <span>Biology Lab</span>
+      </div>
+      <!-- Col 1 continues -->
+      <div class="masonry-item small reveal">
+        <img src="https://edunext-main-storage-cf.edunexttechnologies.com/appleglobal/school___static/1763630126428_classroom.png" alt="Classroom"/>
+        <span>Classroom</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     GREEN CAMPUS
+═══════════════════════════════════════════ -->
+<section class="relative py-16 md:py-20 overflow-hidden bg-ags-navy">
+  <div class="absolute inset-0 opacity-20"
+       style="background-image:url('https://edunext-main-storage-cf.edunexttechnologies.com/appleglobal/school___static/1765857619963_DJI_0360.jpg'); background-size:cover; background-position:center;">
+  </div>
+  <div class="relative z-10 max-w-6xl mx-auto px-6 md:px-10 text-center reveal">
+    <p class="text-ags-orange font-bold text-2xl mb-1">Gujarat's</p>
+    <h2 class="text-white font-semibold text-xl md:text-2xl mb-14">
+      1<sup class="text-sm">st</sup> Platinum Rated Green Campus
+    </h2>
+    <div class="flex flex-wrap justify-center divide-x divide-white/20">
+      <div class="stat-box px-8 py-4 text-center">
+        <p class="stat-num text-white font-bold text-4xl md:text-5xl" data-target="9407" data-suffix="">0</p>
+        <p class="text-white/60 text-xs mt-2 leading-snug">Campus Green Cover<br/>(Trees Planted)</p>
+      </div>
+      <div class="stat-box px-8 py-4 text-center">
+        <p class="stat-num text-white font-bold text-4xl md:text-5xl" data-target="89" data-suffix=" %">0</p>
+        <p class="text-white/60 text-xs mt-2 leading-snug">Waste Recycling &amp;<br/>Management Efficiency</p>
+      </div>
+      <div class="stat-box px-8 py-4 text-center">
+        <p class="stat-num text-white font-bold text-4xl md:text-5xl" data-target="470" data-suffix="">0</p>
+        <p class="text-white/60 text-xs mt-2 leading-snug">Solar Panels<br/>Installed</p>
+      </div>
+      <div class="stat-box px-8 py-4 text-center">
+        <p class="stat-num text-white font-bold text-4xl md:text-5xl" data-target="1881" data-suffix="">0</p>
+        <p class="text-white/60 text-xs mt-2 leading-snug">Biodiversity Richness<br/>( Species Count )</p>
+      </div>
+      <div class="stat-box px-8 py-4 text-center">
+        <p class="stat-num text-white font-bold text-3xl md:text-4xl" data-target="941" data-suffix="">0</p>
+        <p class="text-white text-xs font-semibold">sq mtrs</p>
+        <p class="text-white/60 text-xs mt-1 leading-snug">Eco Friendly Sports<br/>Infrastructure</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     GRAND EVENTS — full-width infinite carousel
+═══════════════════════════════════════════ -->
+<section class="pt-16 pb-12 bg-white" id="events">
+
+  <!-- Header — contained -->
+  <div class="max-w-6xl mx-auto px-6 md:px-10 mb-8">
+    <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+      <div>
+        <p class="text-orange-600 font-bold text-xl">Grand Events</p>
+        <h2 class="text-blue-900 font-bold text-2xl mt-1">Events That Inspire</h2>
+        <p class="text-gray-500 text-sm mt-3 leading-7 max-w-2xl">
+          Explore Beyond Classroom Program. A unique initiative that takes learning out of the traditional classroom setting into the real world. Explore Beyond Classroom Program. A unique initiative that takes learning out of the traditional classroom setting into the real world.
+        </p>
+      </div>
+      <div class="mt-2 flex-shrink-0">
+        <a href="#" class="inline-flex items-center gap-2 bg-orange-600 text-white text-sm font-semibold px-6 py-3 rounded-md hover:bg-orange-700 transition duration-300 whitespace-nowrap">
+          View All →
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDER OUTER — full viewport width, clips horizontal, padding for vertical scale -->
+  <div id="eventsOuter">
+    <div class="events-track" id="eventsTrack">
+
+      <div class="event-card">
+        <img src="https://edunext-main-storage-cf.edunexttechnologies.com/appleglobal/school___static/1769756995916_WhatsApp_Image_20260130_at_11.51.03_AM.jpeg" alt="Investiture Ceremony"/>
+        <h4>Investiture Ceremony</h4>
+      </div>
+
+      <div class="event-card">
+        <img src="https://edunext-main-storage-cf.edunexttechnologies.com/appleglobal/school___static/1770178030278__NIV0917.JPG" alt="Grandparents Day Celebration 2026"/>
+        <h4>Grandparents Day Celebration 2026</h4>
+      </div>
+
+      <div class="event-card">
+        <img src="https://edunext-main-storage-cf.edunexttechnologies.com/appleglobal/school___static/1765857619963_DJI_0360.jpg" alt="Diwali Mela 2025"/>
+        <h4>Diwali Mela 2025</h4>
+      </div>
+
+      <div class="event-card">
+        <img src="https://edunext-main-storage-cf.edunexttechnologies.com/appleglobal/school___static/1770178030278__NIV0917.JPG" alt="Sports Day 2025"/>
+        <h4>Sports Day 2025</h4>
+      </div>
+
+      <div class="event-card">
+        <img src="https://edunext-main-storage-cf.edunexttechnologies.com/appleglobal/school___static/1769756995916_WhatsApp_Image_20260130_at_11.51.03_AM.jpeg" alt="Field Visit 2025"/>
+        <h4>Field Visit 2025</h4>
+      </div>
+
+      <div class="event-card">
+        <img src="https://edunext-main-storage-cf.edunexttechnologies.com/appleglobal/school___static/1765857619963_DJI_0360.jpg" alt="Cambridge Theater Workshop 2025"/>
+        <h4>Cambridge Theater Workshop 2025</h4>
+      </div>
+
+      <div class="event-card">
+        <img src="https://edunext-main-storage-cf.edunexttechnologies.com/appleglobal/school___static/1770178030278__NIV0917.JPG" alt="Recipe Rangers - Fireless Cooking Class Activity 2025"/>
+        <h4>Recipe Rangers - Fireless Cooking Class Activity 2025</h4>
+      </div>
+
+      <div class="event-card">
+        <img src="https://edunext-main-storage-cf.edunexttechnologies.com/appleglobal/school___static/1769756995916_WhatsApp_Image_20260130_at_11.51.03_AM.jpeg" alt="Dancemataaz 2026"/>
+        <h4>Dancemataaz 2026</h4>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Active card title shown below, centered -->
+  <div class="text-center mt-6 px-4" style="min-height:28px;">
+    <p id="activeEventTitle" class="text-blue-900 font-bold text-base transition-all duration-300"></p>
+  </div>
+
+</section>
+
+<!-- ═══════════════════════════════════════════
+     AFFILIATIONS
+═══════════════════════════════════════════ -->
+<section class="py-10 mt-6 mb-12 style="background:#eef2f8;">
+  <div class="max-w-6xl mx-auto px-6 md:px-10">
+    <div class="flex flex-col md:flex-row items-center gap-8 reveal">
+      <div class="md:flex-1">
+        <p class="text-ags-orange font-bold text-base mb-1">Affiliations &amp; Accreditations</p>
+        <h2 class="text-ags-navy font-bold text-lg md:text-xl leading-snug">Accredited with Pride,<br/>Aligned with Excellence.</h2>
+      </div>
+      <div class="flex gap-4">
+        <div class="bg-white rounded-2xl p-5 shadow-sm flex items-center justify-center w-28 h-24 hover:shadow-md transition-shadow">
+          <img src="https://resources.edunexttechnologies.com/web-data/appleglobal/image/cambridge.svg" alt="Cambridge" class="h-14 w-auto object-contain"/>
+        </div>
+        <div class="bg-white rounded-2xl p-5 shadow-sm flex items-center justify-center w-28 h-24 hover:shadow-md transition-shadow">
+          <img src="https://resources.edunexttechnologies.com/web-data/appleglobal/image/cbse.svg" alt="CBSE" class="h-14 w-auto object-contain"/>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     TESTIMONIALS
+═══════════════════════════════════════════ -->
+<section class="bg-white" id="testimonials">
+  <div class="bg-ags-navy py-8 text-center">
+    <p class="text-ags-orange font-bold text-xl">Testimonials</p>
+    <h2 class="text-white font-semibold text-xl">Voices of Our Community</h2>
+  </div>
+
+  <div class="max-w-6xl mx-auto px-6 md:px-10 py-12">
+    <div class="grid md:grid-cols-3 gap-6 reveal">
+
+      <div class="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow">
+        <img src="https://edunext-main-storage-cf.edunexttechnologies.com/appleglobal/school___static/1764924328748_khusi.png"
+             alt="Khushi Shah" class="w-full h-52 object-cover object-top"/>
+        <div class="bg-ags-navy px-4 py-3">
+          <p class="text-white font-semibold text-sm text-center">Mother of Khushi Shah</p>
+        </div>
+        <div class="p-6">
+          <p class="text-gray-600 text-[13.5px] leading-relaxed text-center mb-4">
+            My daughter Khushi is a student at AGS, a school we chose for its genuine commitment to the holistic development of every child. Along with strong academics, AGS actively encourages participation in sports, reading, dance, and music, allowing student...
+          </p>
+          <div class="text-center">
+            <a href="#" class="border border-gray-300 text-ags-navy text-xs font-semibold px-5 py-2 rounded hover:bg-ags-navy hover:text-white transition-colors">Read More →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow">
+        <img src="https://edunext-main-storage-cf.edunexttechnologies.com/appleglobal/school___static/1764924478499_Amrita.png"
+             alt="Amrita" class="w-full h-52 object-cover object-top"/>
+        <div class="bg-ags-navy px-4 py-3">
+          <p class="text-white font-semibold text-sm text-center">Mother of Maurya Purohit</p>
+        </div>
+        <div class="p-6">
+          <p class="text-ags-orange font-bold text-sm mb-2 text-center">Amrita Acharya Purohit</p>
+          <p class="text-gray-600 text-[13.5px] leading-relaxed text-center mb-4">
+            As a parent, what truly touched us about Apple Global School is the genuine personal care and positive approach they extend towards every single child. Each student is treated as an individual, with their own strengths, pace, and personality...
+          </p>
+          <div class="text-center">
+            <a href="#" class="border border-gray-300 text-ags-navy text-xs font-semibold px-5 py-2 rounded hover:bg-ags-navy hover:text-white transition-colors">Read More →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow">
+        <img src="https://edunext-main-storage-cf.edunexttechnologies.com/appleglobal/school___static/1765440283562_Shruti_Agrawal_mother_of_Viraj_Agrawal_Sr.kg._Thumbnail_1.jpeg"
+             alt="Shruti" class="w-full h-52 object-cover object-top"/>
+        <div class="bg-ags-navy px-4 py-3">
+          <p class="text-white font-semibold text-sm text-center">Mother of Viraj Agrawal</p>
+        </div>
+        <div class="p-6">
+          <p class="text-ags-orange font-bold text-sm mb-2 text-center">Shruti Agrawal</p>
+          <p class="text-gray-600 text-[13.5px] leading-relaxed text-center mb-4">
+            My child has been a part of this Apple Global School, and I couldn't be happier with the experience. The teachers work continuously and wholeheartedly for the betterment of every child, ensuring a perfect balance between studies and extracurric...
+          </p>
+          <div class="text-center">
+            <a href="#" class="border border-gray-300 text-ags-navy text-xs font-semibold px-5 py-2 rounded hover:bg-ags-navy hover:text-white transition-colors">Read More →</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════ -->
+<footer class="bg-ags-navy text-white">
+  <div class="max-w-6xl mx-auto px-6 md:px-10 py-14">
+    <div class="grid md:grid-cols-3 gap-10">
+      <!-- Contact -->
+      <div>
+        <h4 class="font-bold text-sm uppercase tracking-widest mb-6 text-white">CONTACT US</h4>
+        <ul class="space-y-4 text-[13.5px] text-white/75">
+          <li>
+            <a href="tel:+917573001612" class="flex items-center gap-3 hover:text-white transition-colors">
+              <div class="w-8 h-8 rounded-full border border-white/30 flex items-center justify-center flex-shrink-0">
+                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/></svg>
+              </div>
+              +91 75730 01612
+            </a>
+          </li>
+          <li>
+            <a href="https://maps.app.goo.gl/aD7BXpCfegp2H84r6" target="_blank" class="flex items-start gap-3 hover:text-white transition-colors">
+              <div class="w-8 h-8 rounded-full border border-white/30 flex items-center justify-center flex-shrink-0 mt-0.5">
+                <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/></svg>
+              </div>
+              Shela Extension, Ahmedabad, Gujarat 382210.
+            </a>
+          </li>
+          <li>
+            <a href="https://maps.app.goo.gl/aD7BXpCfegp2H84r6" target="_blank"
+               class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 text-white text-xs font-semibold px-4 py-2 rounded transition-colors">
+              ➤ Get Directions
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Quick Links -->
+      <div>
+        <h4 class="font-bold text-sm uppercase tracking-widest mb-6 text-white">QUICK LINKS</h4>
+        <ul class="space-y-3 text-[13.5px] text-white/75">
+          <li><a href="#" class="flex items-center gap-2 hover:text-white transition-colors"><span class="text-ags-orange">→</span> Apply Online Enquiry</a></li>
+          <li><a href="#" class="flex items-center gap-2 hover:text-white transition-colors"><span class="text-ags-orange">→</span> FAQs</a></li>
+          <li><a href="#" class="flex items-center gap-2 hover:text-white transition-colors"><span class="text-ags-orange">→</span> Admission Process</a></li>
+          <li><a href="#" class="flex items-center gap-2 hover:text-white transition-colors"><span class="text-ags-orange">→</span> Contact Us</a></li>
+        </ul>
+      </div>
+
+      <!-- Google Map -->
+      <div>
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3673.4175!2d72.4748!3d23.0146!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x395e9b7e2e6c3b25%3A0x1234567890abcdef!2sApple%20Global%20School!5e0!3m2!1sen!2sin!4v1234567890"
+          class="w-full h-44 rounded-xl border-0 grayscale hover:grayscale-0 transition-all duration-300"
+          allowfullscreen="" loading="lazy" title="Apple Global School Location">
+        </iframe>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-white/10 py-4 px-6">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row justify-between items-center gap-2 text-white/40 text-xs">
+      <p>© Copyright 2025 <strong class="text-white/60">Apple Global School</strong></p>
+      <p>Designed &amp; Maintained By <strong class="text-white/60">Edunext Technologies Pvt. Ltd.</strong></p>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp FAB -->
+<a href="https://wa.me/+917573001612" target="_blank" title="WhatsApp"
+   class="fixed bottom-6 right-6 z-50 w-12 h-12 bg-green-500 hover:bg-green-600 rounded-full flex items-center justify-center shadow-xl transition-all hover:scale-110">
+  <svg class="w-6 h-6 text-white" viewBox="0 0 32 32" fill="currentColor">
+    <path d="M16.002 2C8.27 2 2 8.269 2 16c0 2.41.636 4.668 1.747 6.631L2 30l7.566-1.725A13.926 13.926 0 0016.002 30C23.73 30 30 23.73 30 16S23.73 2 16.002 2zm0 25.455a11.478 11.478 0 01-5.852-1.598l-.42-.249-4.491 1.024 1.067-4.376-.274-.449A11.455 11.455 0 014.546 16C4.546 9.663 9.664 4.546 16.003 4.546S27.456 9.663 27.456 16 22.34 27.455 16.002 27.455zm6.29-8.578c-.345-.172-2.039-1.005-2.353-1.12-.316-.117-.547-.172-.776.172-.231.344-.893 1.12-1.094 1.35-.2.228-.402.258-.747.086-.345-.172-1.454-.535-2.77-1.707-1.024-.912-1.716-2.039-1.917-2.383-.2-.345-.022-.533.15-.704.155-.154.345-.402.516-.603.173-.2.23-.345.346-.574.114-.23.057-.431-.029-.603-.086-.172-.776-1.87-1.063-2.561-.28-.673-.563-.582-.776-.592l-.66-.011c-.23 0-.603.086-.919.43s-1.206 1.178-1.206 2.873 1.235 3.33 1.406 3.56c.172.229 2.432 3.716 5.893 5.211.824.355 1.468.568 1.97.727.827.263 1.58.226 2.175.137.664-.1 2.04-.833 2.327-1.637.287-.805.287-1.494.201-1.638-.086-.142-.316-.228-.66-.4z"/>
+  </svg>
+</a>
+
+<!-- Scroll to top -->
+<button id="scroll-top"
+        class="fixed bottom-20 right-6 z-40 w-10 h-10 bg-white border border-gray-200 rounded-full shadow-lg flex items-center justify-center hover:bg-gray-50 transition-all opacity-0 pointer-events-none"
+        onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg class="w-4 h-4 text-ags-navy" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 15l7-7 7 7"/>
+  </svg>
+</button>
+
+<!-- ═══════════════════════════════════════════
+     JAVASCRIPT — All in one place, no duplicates
+═══════════════════════════════════════════ -->
+<script>
+// ── 1. MOBILE MENU ─────────────────────────────────────────────────────────
+(function () {
+  const toggle = document.getElementById('mob-toggle');
+  const menu   = document.getElementById('mob-menu');
+  if (!toggle || !menu) return;
+
+  toggle.addEventListener('click', () => {
+    menu.classList.toggle('open');
+  });
+
+  // Mobile accordion
+  document.querySelectorAll('.mob-acc-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const body   = btn.nextElementSibling;
+      const plus   = btn.querySelector('.acc-plus');
+      const isOpen = !body.classList.contains('hidden');
+      body.classList.toggle('hidden', isOpen);
+      if (plus) plus.textContent = isOpen ? '+' : '−';
+    });
+  });
+})();
+
+// ── 2. STICKY NAVBAR SHADOW ────────────────────────────────────────────────
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  if (nav) nav.style.boxShadow = window.scrollY > 40 ? '0 2px 16px rgba(0,0,0,0.1)' : '';
+
+  // Scroll-to-top button
+  const btn = document.getElementById('scroll-top');
+  if (btn) btn.classList.toggle('show', window.scrollY > 500);
+}, { passive: true });
+
+// ── 3. SCROLL REVEAL (single instance) ────────────────────────────────────
+(function () {
+  const items = document.querySelectorAll('.reveal');
+  if (!items.length) return;
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  items.forEach(el => obs.observe(el));
+})();
+
+// ── 4. STAT COUNTER ANIMATION ──────────────────────────────────────────────
+(function () {
+  const nums = document.querySelectorAll('.stat-num');
+  if (!nums.length) return;
+  let triggered = false;
+
+  const obs = new IntersectionObserver(entries => {
+    if (entries.some(e => e.isIntersecting) && !triggered) {
+      triggered = true;
+      nums.forEach(el => {
+        const target = parseInt(el.dataset.target, 10);
+        const suffix = el.dataset.suffix || '';
+        const dur    = 2200;
+        const steps  = 60;
+        let frame    = 0;
+
+        const timer = setInterval(() => {
+          frame++;
+          const eased = 1 - Math.pow(1 - frame / steps, 3);
+          const cur   = Math.min(Math.round(eased * target), target);
+          el.textContent = cur.toLocaleString() + suffix;
+          if (frame >= steps) {
+            el.textContent = target.toLocaleString() + suffix;
+            clearInterval(timer);
+          }
+        }, dur / steps);
+      });
+    }
+  }, { threshold: 0.35 });
+
+  nums.forEach(el => obs.observe(el));
+})();
+
+// ── 5. MISSION/VISION SLIDER ───────────────────────────────────────────────
+(function () {
+  const stage  = document.querySelector('.mv-stage');
+  if (!stage) return;
+
+  let slides = Array.from(stage.querySelectorAll('.mv-slide'));
+  if (!slides.length) return;
+
+  // Clone first slide for seamless loop
+  const firstClone = slides[0].cloneNode(true);
+  stage.appendChild(firstClone);
+  slides = Array.from(stage.querySelectorAll('.mv-slide'));
+
+  let index = 0;
+  let isTransitioning = false;
+
+  function getWidth() {
+    return stage.parentElement.clientWidth;
+  }
+
+  function goToSlide(i, animate) {
+    stage.style.transition = animate
+      ? 'transform 0.9s cubic-bezier(0.77, 0, 0.175, 1)'
+      : 'none';
+    stage.style.transform = `translate3d(-${i * getWidth()}px, 0, 0)`;
+  }
+
+  function slideNext() {
+    if (isTransitioning) return;
+    isTransitioning = true;
+    index++;
+    goToSlide(index, true);
+
+    // After transition, if we landed on clone, silently jump back
+    stage.addEventListener('transitionend', function onEnd() {
+      stage.removeEventListener('transitionend', onEnd);
+      if (index === slides.length - 1) {
+        index = 0;
+        goToSlide(index, false);
+      }
+      isTransitioning = false;
+    });
+  }
+
+  setInterval(slideNext, 5000);
+
+  // Handle window resize
+  window.addEventListener('resize', () => goToSlide(index, false));
+})();
+
+// ── 6. AWARDS INFINITE SLIDER ──────────────────────────────────────────────
+(function () {
+  const track      = document.getElementById('awardTrack');
+  const active     = document.getElementById('activeAward');
+  const blue       = document.getElementById('blueCard');
+  const sliderWrap = track ? track.parentElement : null;
+  if (!track || !active || !blue || !sliderWrap) return;
+
+  let position  = 0;
+  const speed   = 0.6;
+  let halfWidth = 0;
+
+  function getHalfWidth() {
+    const cards = track.querySelectorAll('.award-card');
+    const half  = Math.floor(cards.length / 2);
+    let w = 0;
+    cards.forEach((c, i) => {
+      if (i < half) w += c.offsetWidth + 24; // gap-6 = 24px
+    });
+    return w;
+  }
+
+  // Track which image src is currently showing to avoid flicker
+  let currentSrc = '';
+
+  function updateActive() {
+    // Use the LEFT edge of the slider wrapper as the "entry point"
+    // The first fully visible card on the left side of the scroll area
+    // is the one whose image we show in the blue card.
+    const wrapRect    = sliderWrap.getBoundingClientRect();
+    const entryX      = wrapRect.left + 80; // slight offset so card is actually visible
+    const cards       = track.querySelectorAll('.award-card');
+    let   closest     = null;
+    let   minDist     = Infinity;
+
+    cards.forEach(card => {
+      const rect   = card.getBoundingClientRect();
+      // Only consider cards that are actually visible inside the wrapper
+      if (rect.right < wrapRect.left || rect.left > wrapRect.right) return;
+      const center = rect.left + rect.width / 2;
+      const dist   = Math.abs(entryX - center);
+      if (dist < minDist) { minDist = dist; closest = card; }
+    });
+
+    if (closest) {
+      const img    = closest.querySelector('img');
+      const newSrc = img ? img.src : '';
+      if (newSrc && newSrc !== currentSrc) {
+        currentSrc = newSrc;
+        active.style.opacity = '0';
+        setTimeout(() => {
+          active.src = newSrc;
+          active.style.opacity = '1';
+        }, 150);
+      }
+    }
+  }
+
+  function animate() {
+    if (!halfWidth) halfWidth = getHalfWidth();
+    position -= speed;
+    if (Math.abs(position) >= halfWidth) position = 0;
+    track.style.transform = `translateX(${position}px)`;
+    updateActive();
+    requestAnimationFrame(animate);
+  }
+
+  requestAnimationFrame(animate);
+})();
+
+// ── 7. EVENTS INFINITE SLIDER ──────────────────────────────────────────────
+(function () {
+  const track   = document.getElementById('eventsTrack');
+  const titleEl = document.getElementById('activeEventTitle');
+  if (!track) return;
+
+  const origCount = track.querySelectorAll('.event-card').length;
+  track.innerHTML += track.innerHTML;
+
+  const allCards  = track.querySelectorAll('.event-card');
+  let   position  = 0;
+  const speed     = 0.25;
+  let   lastActive = null;
+
+  // Sum widths of first set (recalculated every frame since active is wider)
+  function getHalfWidth() {
+    let w = 0;
+    for (let i = 0; i < origCount; i++) {
+      w += allCards[i].offsetWidth + 14; // width + gap(14px)
+    }
+    return w;
+  }
+
+  function updateActiveCard() {
+    const cx = window.innerWidth / 2;
+    let closest = null, minDist = Infinity;
+
+    allCards.forEach(card => {
+      const r   = card.getBoundingClientRect();
+      const mid = r.left + r.width / 2;
+      const d   = Math.abs(cx - mid);
+      if (d < minDist) { minDist = d; closest = card; }
+    });
+
+    if (!closest || closest === lastActive) return;
+
+    // Remove active from all
+    allCards.forEach(c => c.classList.remove('active'));
+    closest.classList.add('active');
+    lastActive = closest;
+
+    // Fade in new title below
+    if (titleEl) {
+      const h4text = closest.querySelector('h4');
+      titleEl.style.opacity = '0';
+      setTimeout(() => {
+        titleEl.textContent = h4text ? h4text.textContent : '';
+        titleEl.style.opacity = '1';
+      }, 180);
+    }
+  }
+
+  function animate() {
+    const hw = getHalfWidth();
+    position -= speed;
+    if (Math.abs(position) >= hw) position = 0;
+    track.style.transform = `translate3d(${position}px, 0, 0)`;
+    updateActiveCard();
+    requestAnimationFrame(animate);
+  }
+
+  animate();
+})();
+</script>
+</body>
+</html>
